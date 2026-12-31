@@ -13,7 +13,7 @@ $('list').innerHTML=D.map((d,i)=>i+1).filter(i=>!only||fav.includes(i)).map(i=>`
 $('all').classList.toggle('sel',!only);$('favs').classList.toggle('sel',only)};draw();$('all').onclick=()=>{only=false;draw()};$('favs').onclick=()=>{only=true;draw()}}
 function day(D){$('home').hidden=true;$('one').hidden=false;const a=$('a'),flush=track(a);let len=get('tlen',20),C,lock,ac,bin;
 $('art').innerHTML=art(n);$('t').textContent=`Day ${n}: ${D[n-1][0]}`;$('q').textContent=D[n-1][1];$('next').href='tejan.html?day='+(n%30+1);$('note').value=get('tnote'+n,'');$('note').oninput=e=>put('tnote'+n,e.target.value);
-const file=()=>`tejan${n}-${len}.mp3`;
+const file=()=>`tejanv2-${n}-${len}.mp3`;
 const paint=()=>{const t=a.currentTime,q=C&&C[len].filter(c=>c[0]<=t).pop();$('line').textContent=q?q[1]:'Lie back or sit comfortably, then press play.';$('seek').value=t;$('time').textContent=fmt(t)+' / '+fmt(len*60)};
 const marks=()=>{$('fav').textContent=fav.includes(n)?'♥ Favourite':'♡ Favourite';$('done').textContent=done.includes(n)?'Completed ✓':'Mark complete'};marks();
 const set=v=>{a.pause();flush();len=v;put('tlen',v);a.src=file();$('seek').max=v*60;[...$('len').children].forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));$('dl').textContent='⤓ Save offline';if(window.caches)caches.match(file()).then(h=>{if(h)$('dl').textContent='Saved offline ✓'});$('seek').value=0;$('time').textContent='0:00 / '+fmt(v*60);$('line').textContent='Lie back or sit comfortably, then press play.'};set(len);
