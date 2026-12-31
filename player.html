@@ -2,15 +2,16 @@
 <title>Player · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
 <body data-page="player"><header><a href="meditate.html" class="btn" style="color:var(--ink);text-shadow:none">‹ Back</a><h1 id="t" style="margin-top:60px"></h1></header><main><div class="card over">
-<div class="row" id="len"><button data-v="5">5 min</button><button data-v="10">10 min</button></div><div id="line">Press play when you are ready.</div>
+<div class="row" id="voice"><button data-v="f">Female voice</button><button data-v="m">Male voice</button></div><div class="row" id="len"><button data-v="5">5 min</button><button data-v="10">10 min</button></div><div id="line">Press play when you are ready.</div>
 <input type="range" id="seek" min="0" value="0" aria-label="Position"><div class="center" id="time"></div><div class="row"><button class="go" id="play">▶ Play</button><button id="re">Restart</button><a class="btn" id="next">Next ›</a></div></div><audio id="a" playsinline preload="metadata"></audio></main>
 <script src="app.js"></script><script>
-const id=Math.min(30,Math.max(1,+new URLSearchParams(location.search).get('id')||1)),a=$('a');let len=get('len',10),lock;const flush=track(a);
+const id=Math.min(30,Math.max(1,+new URLSearchParams(location.search).get('id')||1)),a=$('a');let len=get('len',10),voice=get('voice','f'),lock;const file=()=>`${voice}${id}-${len}.mp3`;const flush=track(a);
 load().then(d=>{$('t').textContent=d.list[id-1][0];$('next').href='player.html?id='+(id%30+1);
-const paint=()=>{const t=a.currentTime,q=d.cues[len][id].filter(c=>c[0]<=t).pop();$('line').textContent=q?q[1]:t?'Settle in…':'Press play when you are ready.';$('seek').value=t;$('time').textContent=fmt(t)+' / '+fmt(len*60)};
-const set=v=>{a.pause();flush();len=v;put('len',v);a.src=`m${id}-${v}.mp3`;$('seek').max=v*60;$('seek').value=0;[...$('len').children].forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));$('time').textContent='0:00 / '+fmt(v*60);$('line').textContent='Press play when you are ready.'};set(len);
+const paint=()=>{const t=a.currentTime,q=(voice==='f'?d.cuesF:d.cues)[len][id].filter(c=>c[0]<=t).pop();$('line').textContent=q?q[1]:t?'Settle in…':'Press play when you are ready.';$('seek').value=t;$('time').textContent=fmt(t)+' / '+fmt(len*60)};
+const set=v=>{a.pause();flush();len=v;put('len',v);a.src=file();[...$('voice').children].forEach(b=>b.classList.toggle('sel',b.dataset.v===voice));$('seek').max=v*60;$('seek').value=0;[...$('len').children].forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));$('time').textContent='0:00 / '+fmt(v*60);$('line').textContent='Press play when you are ready.'};set(len);
+$('voice').onclick=e=>{const v=e.target.dataset.v;if(v){voice=v;put('voice',v);set(len)}};
 $('len').onclick=e=>{const v=+e.target.dataset.v;if(v)set(v)};a.ontimeupdate=paint;$('seek').oninput=e=>{a.currentTime=+e.target.value;paint()};
-$('play').onclick=()=>{if(!a.paused)return a.pause();a.play().then(()=>save(`m${id}-${len}.mp3`)).catch(()=>{$('line').textContent='Could not play. Check your connection and tap again.'})};
+$('play').onclick=()=>{if(!a.paused)return a.pause();a.play().then(()=>save(file())).catch(()=>{$('line').textContent='Could not play. Check your connection and tap again.'})};
 $('re').onclick=()=>{a.currentTime=0;paint()};
 a.onplay=async()=>{$('play').textContent='❚❚ Pause';try{lock=await navigator.wakeLock.request('screen')}catch(e){}};a.onpause=()=>{$('play').textContent='▶ Play';lock?.release().catch(()=>{})};
 a.addEventListener('ended',()=>{const x=get('done',[]);if(!x.includes(id))put('done',[...x,id]);$('line').textContent='It is accepted. You are at peace.'})});</script></body></html>

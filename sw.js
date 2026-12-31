@@ -1,4 +1,4 @@
-const C='still-v1',F=['./','index.html','meditate.html','player.html','breathe.html','sounds.html','progress.html','style.css','app.js','data.json','manifest.json','icon.png','hero.jpg','lotus.jpg','night.jpg','say-in.mp3','say-out.mp3'];
+const C='still-v2',F=['./','index.html','meditate.html','player.html','breathe.html','sounds.html','progress.html','style.css','app.js','data.json','manifest.json','icon.png','hero.jpg','lotus.jpg','night.jpg','say-in.mp3','say-out.mp3','say-f-in.mp3','say-f-out.mp3'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('still-v')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>e.respondWith((async()=>{
