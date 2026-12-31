@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Progress · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
+<body data-page="progress"><header class="small"><h1 style="margin-top:40px">Your progress</h1></header><main><div class="card stats"><div><b id="s"></b>day streak</div><div><b id="n"></b>sessions</div><div><b id="m"></b>minutes</div></div><div class="card"><h2>Last 7 days</h2><div id="w"></div></div><div class="card"><h2>Meditations completed</h2><p id="d"></p></div><div class="card"><h2>Your name</h2><input type="text" id="nm" maxlength="30"></div></main>
+<script src="app.js"></script><script>
+const v=Object.values(get('log',{}));$('s').textContent=streak();$('n').textContent=v.reduce((a,e)=>a+e.n,0);$('m').textContent=Math.round(v.reduce((a,e)=>a+e.s,0)/60);$('w').innerHTML=week();$('d').textContent=get('done',[]).length+' of 30';$('nm').value=get('name','Shubham');$('nm').oninput=e=>put('name',e.target.value);</script></body></html>

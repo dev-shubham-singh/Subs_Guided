@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
+<body data-page="index"><header><h2>❀ Stillspace</h2><h1 id="hi" style="margin-top:28px"></h1><div>Breathe • Meditate • Heal • Grow</div></header><main>
+<div class="card over"><h2>Mood check-in</h2><small class="mut">How are you feeling right now?</small><div class="moods" id="moods"></div><a id="rec" class="btn" style="margin-top:12px;display:none"></a></div>
+<div class="card pic"><h1>Guided<br>Meditation</h1><p class="mut">30 unique meditations</p><a class="btn go" id="daily" href="meditate.html" style="margin-top:12px">▶ Start</a></div>
+<div class="two"><a class="card" href="breathe.html"><h2>Breathing Exercise</h2><small class="mut">4s inhale • 5s exhale</small><br><br><span class="btn go">▶ Start</span></a><a class="card night" href="sounds.html"><h2>Sleep Sounds</h2><small>Relax • Unwind • Sleep</small><br><br><span class="btn go">▶ Play</span></a></div>
+<a class="card" href="progress.html"><h2>Your Practice</h2><small class="mut" id="st"></small><div id="wk"></div></a></main>
+<script src="app.js"></script><script>
+const h=new Date().getHours(),n=get('name','Shubham');$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+n;
+$('st').textContent=streak()+' day streak';$('wk').innerHTML=week();
+const M=[['calm','☺','Calm'],['centered','❀','Centered'],['stressed','ϟ','Stressed'],['low','☂','Low'],['energetic','☀','Energetic']];
+$('moods').innerHTML=M.map(([k,i,t])=>`<button data-m="${k}"><span>${i}</span>${t}</button>`).join('');
+load().then(d=>{const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%30+1;$('daily').href='player.html?id='+day;$('daily').textContent='▶ Today: '+d.list[day-1][0];
+$('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('moods').children].forEach(x=>x.classList.toggle('sel',x===b));const l=d.list.map((m,i)=>[m,i+1]).filter(([m])=>m[1]===b.dataset.m),[m,id]=l[Math.random()*l.length|0];$('rec').style.display='inline-block';$('rec').href='player.html?id='+id;$('rec').textContent='▶ For you: '+m[0]}});</script></body></html>

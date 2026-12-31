@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Breathe · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
+<body data-page="breathe"><header class="small"><h1 style="margin-top:40px">Breathe</h1></header><main class="center"><div id="orb"></div><h1 id="ph">Sit comfortably</h1><h2 id="cl">5:00</h2><div class="row" id="m"><button data-v="3">3 min</button><button data-v="5" class="sel">5 min</button><button data-v="10">10 min</button></div><button class="go" id="s">▶ Start</button><p class="mut" style="margin-top:10px">4 seconds in, 5 seconds out. A voice guides your first 3 breaths.</p></main>
+<script src="app.js"></script><script>
+let min=5,run,el=0,last,ph=-1,ac;const b={};
+function stop(msg){clearInterval(run);run=null;record(el);el=0;ph=-1;$('s').textContent='▶ Start';$('ph').textContent=msg;$('cl').textContent=fmt(min*60);$('orb').style.transform='scale(.7)'}
+$('m').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;stop('Sit comfortably');min=v;$('cl').textContent=fmt(v*60);[...$('m').children].forEach(x=>x.classList.toggle('sel',x===e.target))};
+function beep(f,to){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+1.2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.7);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.8)}
+function step(){const n=Date.now();el+=(n-last)/1000;last=n;if(el>=min*60)return stop('Well done');$('cl').textContent=fmt(Math.ceil(min*60-el));const i=el%9<4?0:1;if(i===ph)return;ph=i;$('ph').textContent=i?'Breathe out':'Breathe in';const o=$('orb');o.style.transitionDuration=(i?5:4)+'s';o.style.transform=i?'scale(.7)':'scale(1.05)';i?beep(396,247):beep(330,495);const k=i?'out':'in';if(el<27&&b[k]){const s=ac.createBufferSource();s.buffer=b[k];s.connect(ac.destination);s.start(ac.currentTime+.4)}}
+$('s').onclick=async()=>{if(run)return stop(el>=60?'Saved':'Sit comfortably');try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();$('s').textContent='■ Stop';
+for(const k of['in','out'])if(!b[k])try{b[k]=await ac.decodeAudioData(await(await fetch(`say-${k}.mp3`)).arrayBuffer())}catch(e){}
+el=0;ph=-1;last=Date.now();clearInterval(run);run=setInterval(step,200);step()};
+addEventListener('pagehide',()=>record(el));</script></body></html>

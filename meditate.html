@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meditate · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
+<body data-page="meditate"><header class="small"><h1 style="margin-top:40px">Guided meditations</h1></header><main><div class="row" id="f"></div><div class="row"><button id="sh" class="go">⤨ Shuffle one</button></div><div id="list"></div></main>
+<script src="app.js"></script><script>
+const F=[['all','All'],['fav','♥ Saved'],['sublim','Subliminal'],['energy','Energy'],['morphic','Morphic'],['shield','Filter'],['astral','Astral'],['body','Body'],['sleep','Sleep']];
+let cur='all';load().then(d=>{const draw=()=>{const fav=get('fav',[]),done=get('done',[]);$('f').innerHTML=F.map(([k,t])=>`<button data-k="${k}" class="${k===cur?'sel':''}">${t}</button>`).join('');
+$('list').innerHTML=d.list.map(([t,c,a],i)=>({t,c,a,id:i+1})).filter(m=>cur==='all'||(cur==='fav'?fav.includes(m.id):m.c===cur)).map(m=>`<div class="card item"><a href="player.html?id=${m.id}" style="flex:1"><h3>${done.includes(m.id)?'✓ ':''}${m.t}</h3><small>${m.a}</small></a><button class="heart" data-i="${m.id}" aria-label="Save">${fav.includes(m.id)?'♥':'♡'}</button></div>`).join('')||'<p class="center mut">Tap ♡ on a meditation to save it here.</p>'};draw();
+$('f').onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;draw()}};
+$('list').onclick=e=>{const i=+e.target.dataset.i;if(!i)return;const f=get('fav',[]);put('fav',f.includes(i)?f.filter(x=>x!==i):[...f,i]);draw()};
+$('sh').onclick=()=>{let bag=get('bag',[]);if(!bag.length)bag=d.list.map((_,i)=>i+1).sort(()=>Math.random()-.5);const id=bag.pop();put('bag',bag);location.href='player.html?id='+id}});</script></body></html>

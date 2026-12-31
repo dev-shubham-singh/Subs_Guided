@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sounds · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stillspace"><meta name="theme-color" content="#f4efe4"></head>
+<body data-page="sounds"><header class="small"><h1 style="margin-top:40px">Sleep sounds</h1></header><main><div id="l"></div><div class="row" id="tm"><button data-v="15">15 min</button><button data-v="30" class="sel">30 min</button><button data-v="60">60 min</button></div><p class="center mut" id="left"></p><audio id="a" loop playsinline></audio></main>
+<script src="app.js"></script><script>
+const S=[['rain','Soft Rain'],['ocean','Ocean Waves'],['calm','Calm Mind'],['heal','Healing Frequencies']],a=$('a');let cur,min=30,end=0;
+const draw=()=>$('l').innerHTML=S.map(([k,t])=>`<div class="card item ${k==='calm'?'night':''}" style="min-height:0"><h2>${t}</h2><button class="go" data-k="${k}">${cur===k&&!a.paused?'❚❚ Pause':'▶ Play'}</button></div>`).join('');draw();
+$('l').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(cur===k&&!a.paused)return a.pause();if(cur!==k){cur=k;a.src=`snd-${k}.mp3`;save(`snd-${k}.mp3`)}end=Date.now()+min*6e4;a.play()};
+a.onplay=a.onpause=draw;
+$('tm').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;min=v;end=Date.now()+v*6e4;[...$('tm').children].forEach(x=>x.classList.toggle('sel',x===e.target))};
+a.ontimeupdate=()=>{if(a.paused)return;const s=(end-Date.now())/1000;if(s<=0){a.pause();$('left').textContent='Sleep well.'}else $('left').textContent='Stops in '+fmt(s)};</script></body></html>
