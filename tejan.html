@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tejan · Stillspace</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b1240">
+<style>.art{display:block;width:100%;border-radius:18px}.day{padding:8px 8px 12px}.day h3{margin:8px 8px 0}.day small{margin:0 8px;color:var(--mut)}
+.bar{height:9px;background:var(--gl);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#c9972f}
+textarea{width:100%;font:inherit;border:1px solid #0002;border-radius:12px;padding:10px;background:#fff}</style></head>
+<body data-page="tejan"><main style="padding-top:calc(env(safe-area-inset-top) + 16px)">
+<section id="home"><h1>Tejan</h1><p class="mut">30 days of soul-light embodiment. Aham Tejan.</p><div class="card"><b id="pc"></b><div class="bar"><i id="pb"></i></div></div><div class="row"><button id="all" class="sel">All days</button><button id="favs">♥ Favourites</button></div><div id="list"></div></section>
+<section id="one" hidden><a href="tejan.html" class="btn">‹ All days</a><div id="art" style="margin-top:12px"></div><h1 id="t" style="margin-top:10px"></h1>
+<div class="card"><div class="row" id="len"><button data-v="15">15 min</button><button data-v="20">20 min</button><button data-v="30">30 min</button></div>
+<div id="line">Lie back or sit comfortably, then press play.</div><input type="range" id="seek" min="0" value="0" aria-label="Position"><div class="center" id="time"></div>
+<div class="row"><button id="back">−15s</button><button class="go" id="play">▶ Play</button><button id="fwd">+15s</button></div>
+<div class="row"><button id="fav">♡ Favourite</button><button id="dl">⤓ Save offline</button><button id="bin">Binaural off</button></div><p class="center mut" style="font-size:13px">Binaural ambience needs headphones.</p></div>
+<div class="card"><h2>Daily reflection</h2><p id="q"></p><textarea id="note" rows="4" placeholder="Write a few words"></textarea></div><div class="row"><button id="done">Mark complete</button><a class="btn" id="next">Next day ›</a></div></section>
+<audio id="a" playsinline preload="metadata"></audio></main>
+<script src="app.js"></script><script src="tejan.js"></script></body></html>

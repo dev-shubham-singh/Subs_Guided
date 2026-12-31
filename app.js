@@ -5,7 +5,7 @@ function record(sec){if(sec<60)return;const l=get('log',{}),k=key(new Date()),e=
 function streak(){const l=get('log',{}),p=new Date();if(!l[key(p)])p.setDate(p.getDate()-1);let n=0;while(l[key(p)]){n++;p.setDate(p.getDate()-1)}return n}
 function week(){const l=get('log',{});return '<div class="week">'+[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return `<div><b class="${l[key(d)]?'y':''}">${l[key(d)]?'✓':''}</b>${d.toLocaleDateString('en',{weekday:'short'})}</div>`}).join('')+'</div>'}
 const page=document.body.dataset.page;
-document.body.insertAdjacentHTML('beforeend','<nav>'+[['index','⌂','Home'],['meditate','❀','Meditate'],['breathe','≈','Breathe'],['sounds','♫','Sounds'],['progress','▥','Progress']].map(([f,i,t])=>`<a href="${f}.html" class="${page===f?'on':''}"><span>${i}</span>${t}</a>`).join('')+'</nav>');
+document.body.insertAdjacentHTML('beforeend','<nav>'+[['index','⌂','Home'],['meditate','❀','Meditate'],['tejan','✦','Tejan'],['breathe','≈','Breathe'],['sounds','♫','Sounds'],['progress','▥','Progress']].map(([f,i,t])=>`<a href="${f}.html" class="${page===f?'on':''}"><span>${i}</span>${t}</a>`).join('')+'</nav>');
 let data;const load=()=>data?Promise.resolve(data):fetch('data.json').then(r=>r.json()).then(d=>data=d);
 // keep a played file for offline use
 const save=f=>{if(window.caches)caches.open('still-audio').then(async c=>{if(!await c.match(f))await c.add(f)}).catch(()=>{})};
